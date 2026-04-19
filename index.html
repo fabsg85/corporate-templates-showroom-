@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Templates — Showroom</title>
+<style>
+  :root {
+    --bg: #0c0c0f;
+    --bg2: #13131a;
+    --bg3: #1a1a24;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --text: #f0f0f0;
+    --text2: #888;
+    --text3: #555;
+    --accent: #6366f1;
+    --accent2: #818cf8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .bg-glow {
+    position: fixed;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: glowPulse 6s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(12,12,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-logo .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes dotPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .nav-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(99,102,241,0.15);
+    color: var(--accent2);
+    border: 1px solid rgba(99,102,241,0.25);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 140px 0 80px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, #6366f1, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text2);
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    padding: 12px 28px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: #5558e8;
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    padding: 12px 28px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text2);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+
+  /* Stats */
+  .stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    padding: 2rem 0 4rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 700; letter-spacing: -1px; color: var(--text); }
+  .stat-label { font-size: 12px; color: var(--text3); margin-top: 2px; letter-spacing: 0.5px; }
+
+  /* Filter */
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 12px;
+    color: var(--text3);
+    margin-right: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .filter-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent2);
+    background: rgba(99,102,241,0.08);
+  }
+
+  /* Grid */
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 6rem;
+  }
+
+  .template-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    opacity: 0;
+    animation: cardIn 0.6s ease forwards;
+  }
+
+  .template-card:nth-child(1) { animation-delay: 0.1s; }
+  .template-card:nth-child(2) { animation-delay: 0.2s; }
+  .template-card:nth-child(3) { animation-delay: 0.3s; }
+  .template-card:nth-child(4) { animation-delay: 0.4s; }
+  .template-card:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .template-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(99,102,241,0.1);
+  }
+
+  .card-thumb {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, var(--bg2));
+  }
+
+  /* Template previews */
+  .thumb-tech {
+    background: #060612;
+  }
+  .thumb-tech .stars {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.3;
+  }
+  .thumb-tech .orb {
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.5) 0%, transparent 70%);
+    top: -30px; left: 50%; transform: translateX(-50%);
+    animation: orbFloat 4s ease-in-out infinite;
+  }
+  @keyframes orbFloat {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+  }
+  .thumb-tech .glass-card {
+    position: relative; z-index: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px;
+    width: 180px;
+    backdrop-filter: blur(10px);
+  }
+  .thumb-tech .bar { height: 6px; border-radius: 3px; margin-bottom: 8px; }
+  .thumb-tech .b1 { width: 80%; background: linear-gradient(90deg, #6366f1, #818cf8); }
+  .thumb-tech .b2 { width: 55%; background: rgba(129,140,248,0.4); }
+  .thumb-tech .b3 { width: 70%; background: rgba(129,140,248,0.2); }
+  .thumb-tech .metric { display: flex; gap: 8px; margin-top: 12px; }
+  .thumb-tech .m-box { flex: 1; background: rgba(99,102,241,0.15); border-radius: 6px; padding: 8px 6px; text-align: center; }
+  .thumb-tech .m-num { font-size: 13px; font-weight: 700; color: var(--accent2); }
+  .thumb-tech .m-lbl { font-size: 9px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+  .thumb-legal {
+    background: #F5F2EB;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .thumb-legal .seal-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .thumb-legal .seal { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #B8A98C; display: flex; align-items: center; justify-content: center; }
+  .thumb-legal .seal-inner { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D4C9B0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #8B7D6B; font-weight: 600; }
+  .thumb-legal .firm-name { font-family: 'Georgia', serif; font-size: 18px; color: #2C2C2A; letter-spacing: 2px; }
+  .thumb-legal .firm-sub { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #9A8E7E; }
+  .thumb-legal .divider { width: 40px; height: 1px; background: #B8A98C; }
+
+  .thumb-health {
+    background: linear-gradient(160deg, #EAF9F5 0%, #C8EDE4 100%);
+    flex-direction: column; gap: 16px;
+  }
+  .thumb-health .cross-wrap { position: relative; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
+  .thumb-health .cross-h { position: absolute; width: 40px; height: 12px; background: #1D9E75; border-radius: 4px; }
+  .thumb-health .cross-v { position: absolute; width: 12px; height: 40px; background: #1D9E75; border-radius: 4px; }
+  .thumb-health .health-title { font-size: 18px; font-weight: 600; color: #0a4a35; letter-spacing: -0.3px; }
+  .thumb-health .health-sub { font-size: 12px; color: #3a8a6e; }
+  .thumb-health .cta-pill { background: #1D9E75; color: white; font-size: 12px; font-weight: 600; padding: 8px 18px; border-radius: 20px; }
+
+  .thumb-arch {
+    background: #111;
+    align-items: flex-end;
+    padding-bottom: 0;
+  }
+  .thumb-arch .sky-glow {
+    position: absolute; top: 0; left: 0; right: 0; height: 120px;
+    background: linear-gradient(to bottom, rgba(255,180,50,0.05), transparent);
+  }
+  .thumb-arch .city { display: flex; align-items: flex-end; gap: 3px; padding: 0 20px; width: 100%; }
+  .thumb-arch .bldg { border-radius: 2px 2px 0 0; background: rgba(255,255,255,0.08); border: 0.5px solid rgba(255,255,255,0.12); position: relative; }
+  .thumb-arch .windows { position: absolute; top: 8px; left: 4px; right: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .thumb-arch .win { height: 4px; border-radius: 1px; background: rgba(255,220,100,0.3); }
+  .thumb-arch .win.lit { background: rgba(255,220,100,0.8); }
+  .thumb-arch .label { position: absolute; top: 16px; left: 16px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+
+  .thumb-resto {
+    background: linear-gradient(160deg, #120a03, #2d1505);
+    flex-direction: column; gap: 12px;
+  }
+  .thumb-resto .plate-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+  .thumb-resto .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(239,159,39,0.3); animation: ringExpand 3s ease-in-out infinite; }
+  .thumb-resto .r1 { width: 80px; height: 80px; }
+  .thumb-resto .r2 { width: 100px; height: 100px; animation-delay: 0.5s; }
+  @keyframes ringExpand {
+    0%,100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+  .thumb-resto .plate-icon { width: 60px; height: 60px; border-radius: 50%; background: rgba(239,159,39,0.1); border: 1px solid rgba(239,159,39,0.4); display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 1; }
+  .thumb-resto .resto-name { font-family: 'Georgia', serif; font-size: 20px; color: rgba(239,159,39,0.9); letter-spacing: 4px; text-transform: uppercase; }
+  .thumb-resto .resto-sub { font-size: 10px; letter-spacing: 3px; color: rgba(239,159,39,0.4); text-transform: uppercase; }
+
+  /* Card info */
+  .card-info {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .card-rubro {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  .card-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .badge-live { background: rgba(29,158,117,0.12); color: #5eead4; border: 1px solid rgba(29,158,117,0.2); }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .card-tags {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--bg3);
+    color: var(--text3);
+    border: 1px solid var(--border);
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .view-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent2);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .template-card:hover .view-btn { gap: 10px; }
+
+  .view-btn .arrow { transition: transform 0.2s; }
+  .template-card:hover .arrow { transform: translateX(3px); }
+
+  .card-device {
+    display: flex; gap: 4px;
+  }
+  .dev-icon { font-size: 14px; opacity: 0.3; }
+
+  /* CTA bottom */
+  .cta-section {
+    text-align: center;
+    padding: 5rem 0 6rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-section h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+  }
+
+  .cta-section p {
+    font-size: 16px;
+    color: var(--text2);
+    margin-bottom: 2rem;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 120px 0 60px; }
+    .hero h1 { font-size: 36px; letter-spacing: -1px; }
+    .stats { gap: 1.5rem; flex-wrap: wrap; }
+    .templates-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav>
+  <div class="nav-logo">
+    <div class="dot"></div>
+    Template Showroom
+  </div>
+  <div class="nav-right">
+    <span class="nav-badge">5 templates</span>
+    <span style="color: var(--text3);">·</span>
+    <span>100% personalizable</span>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-eyebrow">Sitios Corporativos Premium</div>
+    <h1>Tu negocio merece<br><span class="gradient">un sitio que impacte</span></h1>
+    <p class="hero-sub">Elegí el template que mejor representa tu rubro y lo personalizamos con tu marca en tiempo récord.</p>
+    <div class="hero-actions">
+      <a href="#templates" class="btn-primary">Ver templates</a>
+      <a href="mailto:hola@ejemplo.com" class="btn-ghost">Solicitar demo</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Templates listos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">48h</div>
+      <div class="stat-label">Entrega promedio</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Responsive</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Personalizaciones</div>
+    </div>
+  </div>
+
+  <div id="templates">
+    <div class="filters">
+      <span class="filter-label">Filtrar:</span>
+      <button class="filter-btn active" onclick="filterCards('all', this)">Todos</button>
+      <button class="filter-btn" onclick="filterCards('tech', this)">Tecnología</button>
+      <button class="filter-btn" onclick="filterCards('servicios', this)">Servicios</button>
+      <button class="filter-btn" onclick="filterCards('salud', this)">Salud</button>
+      <button class="filter-btn" onclick="filterCards('inmobiliaria', this)">Inmobiliaria</button>
+      <button class="filter-btn" onclick="filterCards('gastronomia', this)">Gastronomía</button>
+    </div>
+
+    <div class="templates-grid">
+
+      <a href="templates/tech.html" class="template-card" data-category="tech">
+        <div class="card-thumb thumb-tech">
+          <div class="stars"></div>
+          <div class="orb"></div>
+          <div class="glass-card">
+            <div class="bar b1"></div>
+            <div class="bar b2"></div>
+            <div class="bar b3"></div>
+            <div class="metric">
+              <div class="m-box"><div class="m-num">98%</div><div class="m-lbl">Uptime</div></div>
+              <div class="m-box"><div class="m-num">2.1k</div><div class="m-lbl">Users</div></div>
+              <div class="m-box"><div class="m-num">4.9★</div><div class="m-lbl">Rating</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="card-rubro">Tecnología / SaaS</span>
+            <span class="card-badge badge-live">Live</span>
+          </div>
+          <div class="card-title">Tech & SaaS</div>
+          <div class="card-desc">Dark mode con glassmorphism, animaciones de partículas y métricas en tiempo real. Ideal para startups y productos digitales.</div>
+          <div class="card-tags">
+            <span class="tag">Dark mode</span>
+            <span class="tag">Glassmorphism</span>
+            <span class="tag">Animaciones</span>
+            <span class="tag">SaaS</span>
+          </div>
+          <div class="card-footer">
+            <span class="view-btn">Ver template <span class="arrow">→</span></span>
+            <div class="card-device">
+              <span class="dev-icon">💻</span>
+              <span class="dev-icon">📱</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="templates/legal.html" class="template-card" data-category="servicios">
+        <div class="card-thumb thumb-legal">
+          <div class="seal-wrap">
+            <div class="seal"><div class="seal-inner">L&amp;Co</div></div>
+            <div class="firm-name">Lex & Co.</div>
+            <div class="divider"></div>
+            <div class="firm-sub">Estudio Jurídico</div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="card-rubro">Legal / Consultoría</span>
+            <span class="card-badge badge-live">Live</span>
+          </div>
+          <div class="card-title">Legal & Consultoría</div>
+          <div class="card-desc">Elegancia serif, paleta neutra cálida y micro-animaciones sutiles. Transmite autoridad y confianza desde el primer segundo.</div>
+          <div class="card-tags">
+            <span class="tag">Premium</span>
+            <span class="tag">Serif</span>
+            <span class="tag">Minimalista</span>
+            <span class="tag">Corporativo</span>
+          </div>
+          <div class="card-footer">
+            <span class="view-btn">Ver template <span class="arrow">→</span></span>
+            <div class="card-device">
+              <span class="dev-icon">💻</span>
+              <span class="dev-icon">📱</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="templates/salud.html" class="template-card" data-category="salud">
+        <div class="card-thumb thumb-health">
+          <div class="cross-wrap">
+            <div class="cross-h"></div>
+            <div class="cross-v"></div>
+          </div>
+          <div class="health-title">MediCare Plus</div>
+          <div class="health-sub">Centro Médico Integral</div>
+          <div class="cta-pill">Reservar turno</div>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="card-rubro">Salud / Medicina</span>
+            <span class="card-badge badge-live">Live</span>
+          </div>
+          <div class="card-title">Salud & Clínica</div>
+          <div class="card-desc">Paleta verde esperanza, scroll reveal suave y sección de turnos destacada. Genera confianza y facilita la conversión.</div>
+          <div class="card-tags">
+            <span class="tag">Clean</span>
+            <span class="tag">Scroll reveal</span>
+            <span class="tag">Confianza</span>
+            <span class="tag">Turnos</span>
+          </div>
+          <div class="card-footer">
+            <span class="view-btn">Ver template <span class="arrow">→</span></span>
+            <div class="card-device">
+              <span class="dev-icon">💻</span>
+              <span class="dev-icon">📱</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="templates/arquitectura.html" class="template-card" data-category="inmobiliaria">
+        <div class="card-thumb thumb-arch">
+          <div class="sky-glow"></div>
+          <span class="label">Architecture</span>
+          <div class="city">
+            <div class="bldg" style="width:38px;height:90px;">
+              <div class="windows"><div class="win lit"></div><div class="win"></div><div class="win"></div><div class="win lit"></div></div>
+            </div>
+            <div class="bldg" style="width:28px;height:65px;"></div>
+            <div class="bldg" style="width:50px;height:130px;background:rgba(255,255,255,0.13);">
+              <div class="windows"><div class="win lit"></div><div class="win lit"></div><div class="win"></div><div class="win lit"></div></div>
+            </div>
+            <div class="bldg" style="width:34px;height:80px;"></div>
+            <div class="bldg" style="width:42px;height:105px;">
+              <div class="windows"><div class="win"></div><div class="win lit"></div><div class="win lit"></div><div class="win"></div></div>
+            </div>
+            <div class="bldg" style="width:26px;height:58px;"></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="card-rubro">Arquitectura / Real Estate</span>
+            <span class="card-badge badge-live">Live</span>
+          </div>
+          <div class="card-title">Arquitectura & Real Estate</div>
+          <div class="card-desc">Full-bleed imagery, tipografía bold y parallax impactante. Perfecto para estudios de arquitectura y desarrolladoras.</div>
+          <div class="card-tags">
+            <span class="tag">Full-bleed</span>
+            <span class="tag">Parallax</span>
+            <span class="tag">Dark luxury</span>
+            <span class="tag">Bold type</span>
+          </div>
+          <div class="card-footer">
+            <span class="view-btn">Ver template <span class="arrow">→</span></span>
+            <div class="card-device">
+              <span class="dev-icon">💻</span>
+              <span class="dev-icon">📱</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="templates/restaurante.html" class="template-card" data-category="gastronomia">
+        <div class="card-thumb thumb-resto">
+          <div class="plate-wrap">
+            <div class="ring r1"></div>
+            <div class="ring r2"></div>
+            <div class="plate-icon">🍽️</div>
+          </div>
+          <div class="resto-name">Saveur</div>
+          <div class="resto-sub">Haute Cuisine</div>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="card-rubro">Gastronomía / Restaurante</span>
+            <span class="card-badge badge-live">Live</span>
+          </div>
+          <div class="card-title">Restaurante & Gastronomía</div>
+          <div class="card-desc">Paleta warm luxury, animaciones de entrada cinéticas y menú integrado. Despierta el apetito antes de la primera visita.</div>
+          <div class="card-tags">
+            <span class="tag">Warm luxury</span>
+            <span class="tag">Menú online</span>
+            <span class="tag">Cinético</span>
+            <span class="tag">Reservas</span>
+          </div>
+          <div class="card-footer">
+            <span class="view-btn">Ver template <span class="arrow">→</span></span>
+            <div class="card-device">
+              <span class="dev-icon">💻</span>
+              <span class="dev-icon">📱</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h2>¿Encontraste tu template?</h2>
+    <p>Lo personalizamos con tu marca, colores y contenido. Listo en 48 horas.</p>
+    <a href="mailto:hola@ejemplo.com" class="btn-primary" style="font-size: 15px; padding: 14px 32px;">Empezar ahora →</a>
+  </div>
+
+</div>
+
+<footer>
+  Template Showroom · Todos los diseños son 100% personalizables · HTML5 / WordPress disponible
+</footer>
+
+<script>
+  function filterCards(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.template-card').forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+        card.style.animation = 'none';
+        card.offsetHeight;
+        card.style.animation = 'cardIn 0.4s ease forwards';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelector('a[href="#templates"]').addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector('#templates').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+</body>
+</html>
